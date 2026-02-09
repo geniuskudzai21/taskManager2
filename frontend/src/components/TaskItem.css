@@ -1,0 +1,92 @@
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s ease;
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-color);
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+.checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    color: white;
+}
+
+.task-item.completed .checkbox {
+    background-color: #10b981;
+    border-color: #10b981;
+}
+
+.task-item.completed .checkbox::after {
+    content: '✓';
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.task-item.completed .text {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.text {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.task-item button {
+    background: transparent;
+    color: #ef4444;
+    border: none;
+    padding: 8px;
+    border-radius: 6px;
+    opacity: 0;
+    transform: translateX(10px);
+    font-weight: 600;
+}
+
+.task-item:hover button {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.task-item button:hover {
+    background-color: #fef2f2;
+}
